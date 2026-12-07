@@ -7,6 +7,7 @@
 html,body,.opening,.bit-grid,.discwrap{color-scheme:only light}
 .bit-grid i{background-color:#fff;border-color:#555}.bit-grid i.on{background-color:#000}
 @media(max-width:670px){.work>.art,.work>.panel{width:100%;min-width:0;max-width:100%;margin-inline:0}.opening-copy{min-width:0;flex-basis:145px}.ticker>span:last-child{white-space:nowrap}}
+.score-grid-section{border-top:1px solid var(--line);padding:22px 0;margin:0 0 14px}.score-grid-section .readHead{flex-wrap:wrap;gap:10px}.score-grid-section select{max-width:100%}.score-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,1.2vw,13px);max-width:440px}.score-tile{width:100%;min-width:0;cursor:pointer}.score-tile[aria-pressed=true]{outline:2px solid var(--green);outline-offset:2px}.score-tile:focus-visible{outline:3px solid var(--green);outline-offset:2px}.score-grid-section .hint{margin:8px 0 14px}
 </style></head><body><main>
 <header><span>Marc Craig</span><span>SFVFS LIMINUS MAX7</span></header>
 <div class="titlerow"><h1>THE GHOST OF THE CONVERSATION</h1><p class="subtitle">WHAT SILENCE KEEPS</p></div>
@@ -23,6 +24,11 @@ html,body,.opening,.bit-grid,.discwrap{color-scheme:only light}
 <div class="pairtools"><button class="link" id="swap">Exchange A and B</button></div><p class="hint">Your files stay on this device. Exchange A and B to see what changes when the other sound leads.</p><p class="status" id="loadStatus" role="status"></p></section>
 <section class="section"><div class="head"><h2>Listen</h2></div><div class="transport"><button class="btn primary" id="play">▶ Play</button><select id="listenMode" aria-label="Listening track"><option value="coda">Coda · all three voices</option><option value="gate">Memory Ghost · gate</option><option value="base">Original Ghost · agreement</option><option value="fw">Forward witness</option><option value="bw">Reverse witness</option><option value="a">A · binary tape</option><option value="b">B · binary tape</option><option value="rawA">A · source audio</option><option value="rawB">B · source audio</option></select></div><div class="listenmeter"><i class="lamp" id="lamp"></i><span id="clock">0.00 s</span><div class="rail"><i id="progress"></i></div><span>10.00 s</span></div><p class="hint" id="listenHint"></p><p class="status" role="status" id="audioStatus"></p></section>
 <section class="section"><div class="head"><h2>Save the artwork</h2></div><div class="exports"><button type="button" id="savePrint" class="btn">Full print<small>A2 PDF · score + reading key</small></button><button type="button" id="saveCircle" class="btn">Transparent PNG<small>Circle only · 3200 px</small></button><button type="button" id="saveCream" class="btn">Cream PNG<small>Circle on paper colour · 3200 px</small></button></div></section></div></section>
+<section class="score-grid-section" aria-labelledby="scoreGridTitle">
+<div class="readHead"><h2 id="scoreGridTitle">The score in squares</h2><label class="selectrow">Layer <select id="scoreLayer"><option value="combined">Both voices combined</option><option value="a">Voice A</option><option value="b">Voice B</option><option value="forwardGhost">Ghost · A leads</option><option value="reverseGhost">Reverse Ghost · B leads</option><option value="fw">Forward lead · witness</option><option value="bw">Reverse lead · witness</option></select></label></div>
+<p class="hint" id="scoreGridHint">Read across, then down. Each 2×2 block represents half a second.</p>
+<div class="score-grid" id="scoreGrid" aria-label="20 blocks in time order"></div>
+</section>
 <section class="read"><div class="readHead"><h2>The circle, unrolled</h2><label class="selectrow">Alignment <select id="ring"></select></label></div><p class="hint">Each ring inward advances B by half a second. Tap a mark to inspect it. The player follows the selected ring.</p><div class="tableflow"><table class="tapes" id="tapes" aria-label="Binary tapes for the selected alignment"></table></div><div class="inspector"><div><label for="slot">Inspect a slot <span id="slotValue"></span></label><input id="slot" type="range" min="0" max="79" value="12"></div><p id="trace" aria-live="polite"></p></div></section>
 <div class="explain">
 <section aria-labelledby="friendlyHeading"><h2 id="friendlyHeading">For a first listen</h2>
@@ -351,6 +357,29 @@ function pdfFile(pages){
 
 let player=null,ctx=null,playId=0,frame=0;
 const versions=[0,0],loading=[false,false],errors=["",""];
+function rectangularBit(row,layer){
+  if(layer==="combined")return +(row.a||row.b);
+  if(layer==="forwardGhost")return +(row.gate||row.fw);
+  if(layer==="reverseGhost")return +(row.gate||row.bw);
+  return row[layer];
+}
+function renderScoreGrid(){
+  const layer=$("scoreLayer").value,data=rows();
+  $("scoreGrid").innerHTML=Array.from({length:20},(_,i)=>{
+    const values=data.slice(i*4,i*4+4).map(row=>rectangularBit(row,layer));
+    return '<button class="bit-grid score-tile" type="button" data-window="'+i+'" aria-pressed="false" aria-label="'+fmt(i/2)+' seconds, bits '+values.join(" ")+'">'+values.map(bit=>'<i'+(bit?' class="on"':'')+'></i>').join("")+'</button>';
+  }).join("");
+  $("scoreGridHint").textContent="Read across, then down. Each block shows half a second. "+(layer==="combined"?"Black means either voice has a 1.":"Black = 1 · white = 0.");
+  markScoreGrid(slot);
+}
+let markedWindow=-1;
+function markScoreGrid(j){
+  const next=Math.floor(j/4),grid=$("scoreGrid");
+  if(grid.children[next]?.getAttribute("aria-pressed")==="true")return;
+  if(markedWindow>=0)grid.children[markedWindow]?.setAttribute("aria-pressed","false");
+  grid.children[next]?.setAttribute("aria-pressed","true");
+  markedWindow=next;
+}
 function showBits(mode,j){
   const group=rows().slice(j-j%4,j-j%4+4);
   const bit=r=>mode==="coda"?+(r.gate||r.fw||r.bw):mode==="forwardGhost"?+(r.gate||r.fw):mode==="reverseGhost"?+(r.gate||r.bw):Number(r[mode==="rawA"||mode==="rawMix"?"a":mode==="rawB"?"b":mode]||0);
@@ -367,7 +396,7 @@ function stop(){
   if(player){player.node.onended=null;try{player.node.stop();}catch{}player.node.disconnect();player=null;}
   $("playSequence").textContent="▶ Play the whole piece";
   $("sequenceLabel").textContent="Five movements · 50 seconds";
-  if(rows())showBits("a",slot);
+  if(rows()){showBits("a",slot);markScoreGrid(slot);}
   $("play").textContent="▶ Play";$("clock").textContent="0.00 s";$("progress").style.width="0%";$("lamp").className="lamp";mark(slot,picked);
 }
 function mark(j,show){
@@ -387,7 +416,7 @@ function updateTime(){
     const i=Math.min(size-1,Math.floor(t*Hz));for(let m=i;m<Math.min(size,i+64);m++)if(Math.abs(player.samples[m])>.0001){active=true;break;}
   }else active=pulseFrequency(player.mode,v)>0 && (t-j/8)<.061;
   $("lamp").classList.toggle("on",active);
-  showBits(player.mode,j);mark(j,true);frame=requestAnimationFrame(updateTime);
+  showBits(player.mode,j);markScoreGrid(j);mark(j,true);frame=requestAnimationFrame(updateTime);
 }
 function playMovement(mode,index,ticket){
   const pcm=pcmFor(mode,ring),buffer=ctx.createBuffer(1,pcm.data.length,pcm.rate);
@@ -420,7 +449,7 @@ function inspect(){
   $("slotValue").textContent=(slot+1)+" / 80";$("slot").value=slot;
   const result=v.gate?"Gate open · 1609":v.fw?"Gate silent · forward witness":v.bw?"Gate silent · reverse witness":"Gate silent · disagreement";
   $("trace").innerHTML="<strong>"+names[v.f]+" · "+fmt(slot/8)+" s in the score.</strong> Previous "+p+", current "+q+". MAX7 selects <code>"+v.arm+"</code>. "+result+".";
-  if(!player){showBits("a",slot);mark(slot,picked);}
+  if(!player){showBits("a",slot);markScoreGrid(slot);mark(slot,picked);}
 }
 function table(){
   const data=rows();let html='<thead><tr><th scope="col">Time</th>';
@@ -531,7 +560,7 @@ for(const [id,kind] of [["savePrint","pdf"],["saveCircle","transparent"],["saveC
 }
 function alignment(k){
   stop();ring=k;$("ring").value=String(k);$("phaseCaption").textContent=k===0?"Outer ring · original timing":"Ring "+(k+1)+" · B advanced "+num(k/2)+" s";
-  table();inspect();
+  table();renderScoreGrid();inspect();
 }
 function rebuild(){
   stop();
@@ -600,6 +629,12 @@ async function loadFile(index,file){
 function cancelLoads(){for(let i=0;i<2;i++){versions[i]++;loading[i]=false;errors[i]="";$("file"+i).value="";}loadMessage();}
 $("play").onclick=()=>play();
 $("playSequence").onclick=()=>play(true);
+$("scoreLayer").onchange=renderScoreGrid;
+$("scoreGrid").onclick=event=>{
+  const tile=event.target.closest("button[data-window]");
+  if(!tile)return;
+  stop();slot=Number(tile.dataset.window)*4;picked=true;inspect();
+};
 $("listenMode").onchange=()=>{stop();$("listenHint").textContent=trackHelp[$("listenMode").value];};
 $("listenHint").textContent=trackHelp.coda;
 for(let i=0;i<2;i++)$("file"+i).onchange=e=>{const file=e.target.files[0];e.target.value="";loadFile(i,file);};
