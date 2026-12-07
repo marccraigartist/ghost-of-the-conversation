@@ -27,7 +27,7 @@ html,body,.opening,.bit-grid,.discwrap{color-scheme:only light}
 <section class="score-grid-section" aria-labelledby="scoreGridTitle">
 <div class="readHead"><h2 id="scoreGridTitle">The score in squares</h2><label class="selectrow">Layer <select id="scoreLayer"><option value="combined">Both voices combined</option><option value="a">Voice A</option><option value="b">Voice B</option><option value="forwardGhost">Ghost · A leads</option><option value="reverseGhost">Reverse Ghost · B leads</option><option value="fw">Forward lead · witness</option><option value="bw">Reverse lead · witness</option></select></label></div>
 <p class="hint" id="scoreGridHint">Read across, then down. Each 2×2 block represents half a second.</p>
-<div class="score-grid" id="scoreGrid" aria-label="20 blocks in time order"></div>
+<div class="score-grid" id="scoreGrid" aria-label="20 blocks in time order"></div><button type="button" class="btn" id="saveGrid" style="margin-top:16px">Save this score<small>Print-ready PNG</small></button>
 </section>
 <section class="read"><div class="readHead"><h2>The circle, unrolled</h2><label class="selectrow">Alignment <select id="ring"></select></label></div><p class="hint">Each ring inward advances B by half a second. Tap a mark to inspect it. The player follows the selected ring.</p><div class="tableflow"><table class="tapes" id="tapes" aria-label="Binary tapes for the selected alignment"></table></div><div class="inspector"><div><label for="slot">Inspect a slot <span id="slotValue"></span></label><input id="slot" type="range" min="0" max="79" value="12"></div><p id="trace" aria-live="polite"></p></div></section>
 <div class="explain">
@@ -467,7 +467,8 @@ let exportRevision=0,preparedFile=null,downloadURL="",lastTrigger=null;
 const exportKinds={
   pdf:{title:"Full print",suffix:"A2.pdf",mime:"application/pdf"},
   transparent:{title:"Circle on transparent",suffix:"Transparent.png",mime:"image/png"},
-  cream:{title:"Circle on cream",suffix:"Cream.png",mime:"image/png"}
+  cream:{title:"Circle on cream",suffix:"Cream.png",mime:"image/png"},
+  grid:{title:"Square score",suffix:"Square-score.png",mime:"image/png"}
 };
 function safeName(name){return Array.from(name).slice(0,30).join("").replace(/[^\p{L}\p{N}-]+/gu,"-").replace(/^-+|-+$/g,"")||"audio";}
 function fileStem(){return "The-Ghost-of-the-Conversation_"+safeName(sources[0].name)+"_"+safeName(sources[1].name);}
@@ -495,6 +496,35 @@ function drawCirclePNG(cream){
     blob?resolve(blob):reject(Error("PNG encoding failed"));
   },"image/png"));
 }
+function drawGridPNG(layer,label){
+  const c=document.createElement("canvas");c.width=c.height=2400;
+  const g=c.getContext("2d");
+  if(!g)throw Error("Canvas unavailable");
+  g.fillStyle=pal.paper;g.fillRect(0,0,2400,2400);
+  g.fillStyle=pal.ink;g.font="26px monospace";g.fillText("MARC CRAIG",140,182);
+  g.font="66px Georgia, serif";g.fillText("THE GHOST OF THE CONVERSATION",140,283,2120);
+  g.font="38px Arial, sans-serif";g.fillText(label,140,361,2120);
+  g.font="26px monospace";g.fillText("B offset "+num(ring/2)+" s",140,414);
+  const data=rows();
+  for(let i=0;i<20;i++){
+    const x=140+(i%5)*436,y=515+Math.floor(i/5)*369;
+    g.fillStyle=pal.ink;g.font="24px monospace";g.fillText(num(i/2)+" s",x,y+318);
+    for(let f=0;f<4;f++){
+      const px=x+(f%2)*147,py=y+Math.floor(f/2)*147;
+      const bit=rectangularBit(data[4*i+f],layer);
+      g.fillStyle=bit?"#000":"#fff";g.fillRect(px,py,135,135);
+      g.strokeStyle="#7d8279";g.lineWidth=2;g.strokeRect(px+1,py+1,133,133);
+    }
+  }
+  g.fillStyle=pal.ink;g.font="26px monospace";
+  g.fillText("10 SECONDS / 20 BLOCKS / BLACK = 1 / WHITE = 0",140,2115,2120);
+  g.fillText("A  "+sources[0].name,140,2195,2120);
+  g.fillText("B  "+sources[1].name,140,2240,2120);
+  return new Promise((resolve,reject)=>c.toBlob(blob=>{
+    c.width=c.height=1;
+    blob?resolve(blob):reject(Error("PNG encoding failed"));
+  },"image/png"));
+}
 function asDataURL(blob){
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob);
@@ -517,18 +547,20 @@ function refreshPrint(){ $("printPages").innerHTML=printableMarkup();}
 async function showExport(kind,button){
   stop();releaseExport();const ticket=exportRevision,spec=exportKinds[kind];
   lastTrigger=button;
-  $("exportTitle").textContent=spec.title;$("fileStatus").textContent="Preparing your file…";
+  const layer=kind==="grid"?$("scoreLayer").value:null;
+  const label=layer?$("scoreLayer").selectedOptions[0].textContent:"";
+  $("exportTitle").textContent=layer?spec.title+" · "+label:spec.title;$("fileStatus").textContent="Preparing your file…";
   $("systemPrint").hidden=kind!=="pdf";$("imageHelp").hidden=kind==="pdf";
   $("pdfHelp").hidden=kind!=="pdf";
   const panel=$("exportPanel");if(!panel.open)panel.showModal();
   try{
-    const blob=kind==="pdf"?pdfFile(posterPages()):await drawCirclePNG(kind==="cream");
+    const blob=kind==="pdf"?pdfFile(posterPages()):layer?await drawGridPNG(layer,label):await drawCirclePNG(kind==="cream");
     if(ticket!==exportRevision)return;
-    const filename=fileStem()+"_"+(kind==="pdf"?"B-offset-"+num(ring/2)+"s_":"")+spec.suffix;
+    const filename=fileStem()+"_"+(kind==="pdf"||layer?"B-offset-"+num(ring/2)+"s_":"")+(layer?safeName(label)+"_":"")+spec.suffix;
     preparedFile=typeof File==="function"?new File([blob],filename,{type:spec.mime}):null;
     downloadURL=URL.createObjectURL(blob);
     // HTTPS file links also work for the original edition on viewers that reject blob downloads.
-    const factory=document.documentElement.dataset.referenceExports==="yes" &&
+    const factory=!layer && document.documentElement.dataset.referenceExports==="yes" &&
       sources[0]===example[0] && sources[1]===example[1] && (kind!=="pdf" || ring===0);
     const href=factory?"./"+kind+(kind==="pdf"?".pdf":".png")+"?edition=artist-voice-r1":downloadURL;
     $("fileDownload").href=href;$("fileDownload").download=filename;
@@ -536,10 +568,10 @@ async function showExport(kind,button){
     let supported=false;
     try{supported=!!(preparedFile && navigator.canShare?.({files:[preparedFile]}));}catch{}
     $("fileShare").hidden=!supported;$("fileOptions").hidden=false;
-    $("fileStatus").textContent=kind==="pdf"?"Two A2 pages · PDF":"3200 × 3200 pixels · PNG";
+    $("fileStatus").textContent=kind==="pdf"?"Two A2 pages · PDF":layer?"2400 × 2400 pixels · PNG":"3200 × 3200 pixels · PNG";
     if(kind!=="pdf"){
       const display=await asDataURL(blob);if(ticket!==exportRevision)return;
-      $("saveImage").src=display;$("saveImage").alt=spec.title+" background";$("saveImage").hidden=false;
+      $("saveImage").src=display;$("saveImage").alt=layer?label+" square score":spec.title+" background";$("saveImage").hidden=false;
     }
   }catch{
     if(ticket===exportRevision)$("fileStatus").textContent=kind==="pdf"?"Use Print / Save PDF below to save through the print dialog.":"The image could not be prepared. Close this panel and try again in your browser.";
@@ -555,7 +587,7 @@ $("systemPrint").onclick=()=>{refreshPrint();window.print();};
 window.addEventListener("beforeprint",refreshPrint);
 $("dismissExport").onclick=closeExport;
 $("exportPanel").addEventListener("close",()=>{releaseExport();lastTrigger?.focus();});
-for(const [id,kind] of [["savePrint","pdf"],["saveCircle","transparent"],["saveCream","cream"]]){
+for(const [id,kind] of [["savePrint","pdf"],["saveCircle","transparent"],["saveCream","cream"],["saveGrid","grid"]]){
   $(id).onclick=e=>showExport(kind,e.currentTarget);
 }
 function alignment(k){
