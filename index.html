@@ -3,9 +3,15 @@
 <style>
 :root{color-scheme:light;--paper:#f4f1e8;--ink:#19282e;--muted:#53605e;--line:#b7b9ab;--green:#125c51;--rust:#9f442d;--serif:Georgia,"Times New Roman",serif;--sans:"Arial",system-ui,sans-serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}main{max-width:1352px;padding:0 clamp(18px,4vw,64px) 45px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:1em;border-bottom:1px solid var(--ink);padding:18px 0 13px;font:13px var(--mono);letter-spacing:.08em;text-transform:uppercase}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400}h1{font-size:clamp(32px,5.2vw,72px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}h2{font-size:30px;line-height:1.1;letter-spacing:-.035em}h3{font-size:24px;line-height:1.15}.titlerow{padding:28px 0 20px;border-bottom:1px solid var(--line)}.subtitle{margin-top:8px;font:italic clamp(16px,1.7vw,23px)/1.35 var(--serif);letter-spacing:.055em;color:var(--muted)}.work{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(315px,.8fr);gap:clamp(24px,5vw,78px);align-items:start;padding:30px 0 24px}.art{min-width:0}.discwrap{position:relative;margin:auto;width:min(100%,620px);aspect-ratio:1;touch-action:manipulation}.discwrap svg{width:100%;height:100%;display:block}.discwrap[tabindex]{cursor:crosshair}.discwrap:focus-visible,a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #007e68;outline-offset:3px}.ticker{display:flex;justify-content:space-between;gap:1em;color:var(--muted);font:13px/1.5 var(--mono);margin:8px 0 13px}.key{display:flex;gap:8px 17px;flex-wrap:wrap;font-size:14px;line-height:1.5}.key span{display:flex;align-items:center;gap:7px}.swatch{display:inline-block;width:17px;height:11px;background:#e8e1c7;border:1px solid #26343a}.bothhigh{background:#83decf}.witness{background:linear-gradient(90deg,#ff865f 0 43%,#17252d 43% 56%,#ff865f 56%)}.late{background:linear-gradient(#af9df7 0 28%,#17252d 28% 72%,#af9df7 72%)}.disagree{background:#17252d}.panel{min-width:0}.section{padding:19px 0 20px;border-top:1px solid var(--line)}.section:first-child{border:0;padding-top:2px}.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:13px}.pairrow{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:9px 0}.letter{display:inline-grid;place-items:center;border:1px solid var(--line);width:27px;height:27px;font:14px var(--mono)}.sname{font-weight:600;display:block;overflow-wrap:anywhere;line-height:1.3}.meta,.hint{color:var(--muted);font-size:14px}.meta{display:block}.hint{margin-top:7px}.formrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.file{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.file:focus-visible+label{outline:3px solid #007e68;outline-offset:2px}.btn,select,.upload{border:1px solid #979f98;border-radius:5px;padding:10px 14px;font:15px/1.25 var(--sans);background:transparent;color:var(--ink);min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;text-decoration:none}.btn:hover,.upload:hover,select:hover{background:#e7e6da}.primary,.primary:hover{background:var(--ink);color:#fff}.link{border:0;background:none;color:var(--green);padding:5px 0;font:14px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}button:disabled,a[aria-disabled="true"]{opacity:.45;cursor:wait}.transport{display:grid;grid-template-columns:auto 1fr;gap:10px}.transport select{min-width:0;width:100%}select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2319282e' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.listenmeter{display:flex;align-items:center;gap:10px;margin-top:11px;font:13px var(--mono);color:var(--muted)}.rail{height:3px;flex:1;background:#cacdbf}.rail i{display:block;height:100%;width:0;background:var(--green)}.lamp{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted)}.lamp.on{background:var(--green);border-color:var(--green)}.exports{display:grid;grid-template-columns:1fr 1fr;gap:9px}.exports .btn{align-items:flex-start;flex-direction:column;gap:3px;font-weight:600}.exports small{font:12px var(--mono);color:var(--muted)}.pairtools{display:flex;gap:18px}.status{color:var(--rust);font-size:14px;margin-top:8px}.status:empty{display:none}.read{padding:21px 0;border-top:1px solid var(--ink)}.readHead{display:flex;justify-content:space-between;align-items:center;gap:15px}.selectrow{display:flex;gap:10px;align-items:center;font-size:14px}.selectrow select{font:14px var(--mono)}.tableflow{overflow-x:auto;margin:15px 0 8px}.tapes{border-collapse:collapse;width:100%;font:14px/1.6 var(--mono);white-space:nowrap}.tapes th{text-align:left;padding:5px 10px 5px 5px;font-family:var(--sans)}.tapes td{text-align:center;padding:4px 3px;border-left:1px solid #d0d0c4}.tapes thead td{color:var(--muted);font-size:12px}.tapes .gaterow{background:var(--ink);color:var(--paper)}.inspector{border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:minmax(215px,.55fr) 1fr;gap:12px 24px;align-items:center}.inspector input{width:100%;accent-color:var(--green)}.inspector label{display:flex;justify-content:space-between;font:14px var(--mono)}#trace{line-height:1.5}#trace strong{font-weight:600}.help{border-top:1px solid var(--line);padding:14px 0}.help summary{font:21px var(--serif);cursor:pointer}.help p{max-width:82ch;margin:10px 0}.routes{border-collapse:collapse;margin:10px 0;font-size:14px}.routes th,.routes td{text-align:left;border-bottom:1px solid var(--line);padding:5px 12px 5px 2px}.foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--ink);font:12px var(--mono);color:var(--muted)}@media(max-width:850px){.work{grid-template-columns:minmax(0,1.05fr) minmax(280px,.85fr);gap:22px}.exports{grid-template-columns:1fr}.art{align-self:center}}@media(max-width:670px){.work{display:flex;flex-direction:column;gap:22px;padding-top:14px}.art,.panel{width:100%}.discwrap{max-width:485px}.exports{grid-template-columns:1fr 1fr}.titlerow{padding-top:22px}.readHead,.inspector{display:block}.selectrow,.inspector p{margin-top:12px}.ticker{font-size:12px}.key{gap:6px 14px}.head{margin-bottom:6px}.section{padding:15px 0}header{font-size:11px}}
 [hidden]{display:none!important}.exports{grid-template-columns:1fr 1fr}.exports button:first-child{grid-column:1/-1}.exports button{text-align:left}.input-guide{color:var(--muted);margin:0 0 10px;font-size:15px}.saveDialog{background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:10px;padding:clamp(16px,3vw,30px);width:min(520px,92vw);max-height:86vh;overflow:auto}.saveDialog::backdrop{background:#13252c8c}.saveDialog .head{align-items:center}.saveDialog img{display:block;height:auto;width:min(100%,280px);margin:12px auto;-webkit-touch-callout:default}.saveDialog .formrow{margin:12px 0}.saveDialog a.btn{color:var(--ink)}.explain{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,60px);padding:24px 0}.explain h2{font-size:28px}.explain p,.credit p{margin:9px 0}.explain p{max-width:68ch}.credit{color:var(--muted);font-size:14px;padding:12px 0;border-top:1px solid var(--line)}.credit a{color:var(--green)}#printPages{display:none}@media(max-width:760px){.explain{grid-template-columns:1fr}}@page{size:A2 portrait;margin:0}@media print{html,body{margin:0!important;padding:0!important;background:white}body>main,dialog,dialog::backdrop{display:none!important}#printPages{display:block!important}#printPages svg{display:block;width:100%;height:auto;break-after:page;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printPages svg:last-child{break-after:auto;page-break-after:auto}}
+.opening{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 0;margin:0 0 16px}.opening .btn{min-height:46px}.opening-copy{flex:1;min-width:145px}.opening-copy p{margin:3px 0;color:var(--muted);font-size:14px}.bit-pair{display:flex;gap:12px}.bit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:70px;aspect-ratio:1;padding:4px;border:1px solid var(--rule);border-radius:6px}.bit-grid i{display:block;background:#fff;border:1px solid #777;border-radius:2px}.bit-grid i.on{background:#000}@media(max-width:500px){.opening{gap:10px}.bit-grid{width:60px}}
 </style></head><body><main>
 <header><span>Marc Craig</span><span>SFVFS LIMINUS MAX7</span></header>
 <div class="titlerow"><h1>THE GHOST OF THE CONVERSATION</h1><p class="subtitle">WHAT SILENCE KEEPS</p></div>
+<section class="opening" aria-label="Listen to the whole piece">
+<button type="button" class="btn primary" id="playSequence">▶ Play the whole piece</button>
+<div class="bit-pair"><div class="bit-grid" id="bitGrid" role="img" aria-label="Four binary squares"><i></i><i></i><i></i><i></i></div><div class="bit-grid" id="bitGridB" role="img" aria-label="Recording B binary squares" hidden><i></i><i></i><i></i><i></i></div></div>
+<div class="opening-copy"><strong id="sequenceLabel" aria-live="polite">Five movements · 50 seconds</strong><p>A and B in binary, the Ghost and its reverse, then both recordings together.</p><p>Black = 1 · white = 0</p><p id="sequenceError" role="status"></p></div>
+</section>
 <section class="work" aria-label="Sound score studio"><figure class="art"><div class="discwrap" id="disc" tabindex="0" aria-label="Inspect the circular score. Tap a ring and mark, or use left and right for slots and up and down for rings."></div><div class="ticker"><span id="phaseCaption"></span><span>10 s clockwise</span></div><figcaption class="key"><span><i class="swatch"></i>Both low</span><span><i class="swatch bothhigh"></i>Both high</span><span><i class="swatch witness"></i>Forward witness</span><span><i class="swatch late"></i>Reverse witness</span><span><i class="swatch disagree"></i>Disagreement</span></figcaption></figure>
 <div class="panel"><section class="section"><div class="head"><h2>Recordings</h2><button class="link" id="reset">Restore example</button></div>
 <p class="input-guide"><strong>Up to 1 minute per recording.</strong> The studio automatically picks ten seconds of sustained sound and shows the times it chose. Shorter clips are padded with silence.</p>
@@ -87,11 +93,25 @@ const example=REF.demo.map(d=>newSource(d.name,refPcm(d.data),d.duration??10,d.n
 let sources=example.slice(), all=[], ring=0, slot=12, picked=false;
 const rows=()=>all[ring];
 const total=(data,key)=>data.reduce((s,r)=>s+r[key],0);
+const sequence=[
+  ["a","Binary · recording A"],
+  ["b","Binary · recording B"],
+  ["forwardGhost","Ghost · A leads"],
+  ["reverseGhost","Reverse Ghost · B leads"],
+  ["rawMix","Original recordings · together"]
+];
 function pulseFrequency(mode,r){
+  if(mode==="forwardGhost")return r.gate?550:r.fw?275:0;
+  if(mode==="reverseGhost")return r.gate?550:r.bw?1100:0;
   if(mode==="coda") return r.gate?550:r.fw?275:r.bw?1100:0;
   return r[mode] ? (mode==="fw"?275:mode==="bw"?1100:550) : 0;
 }
 function pcmFor(mode,k){
+  if(mode==="rawMix"){
+    const a=sources[0].pcm,b=pcmFor("rawB",k).data,out=new Float32Array(size);
+    for(let i=0;i<size;i++)out[i]=(a[i]+b[i])*.5;
+    return {data:out,rate:Hz};
+  }
   if(mode==="rawA")return {data:sources[0].pcm,rate:Hz};
   if(mode==="rawB"){
     const out=new Float32Array(size),v=sources[1].pcm,cut=k*N;out.set(v.subarray(cut));out.set(v.subarray(0,cut),size-cut);
@@ -328,9 +348,23 @@ function pdfFile(pages){
 
 let player=null,ctx=null,playId=0,frame=0;
 const versions=[0,0],loading=[false,false],errors=["",""];
+function showBits(mode,j){
+  const group=rows().slice(j-j%4,j-j%4+4);
+  const bit=r=>mode==="coda"?+(r.gate||r.fw||r.bw):mode==="forwardGhost"?+(r.gate||r.fw):mode==="reverseGhost"?+(r.gate||r.bw):Number(r[mode==="rawA"||mode==="rawMix"?"a":mode==="rawB"?"b":mode]||0);
+  function paint(grid,values,label){
+    grid.querySelectorAll("i").forEach((cell,i)=>cell.classList.toggle("on",values[i]===1));
+    grid.setAttribute("aria-label",label+": "+values.join(" "));
+  }
+  paint($("bitGrid"),group.map(bit),mode==="rawMix"?"Recording A bits":"Binary squares");
+  $("bitGridB").hidden=mode!=="rawMix";
+  if(mode==="rawMix")paint($("bitGridB"),group.map(r=>r.b),"Recording B bits");
+}
 function stop(){
   ++playId;cancelAnimationFrame(frame);
   if(player){player.node.onended=null;try{player.node.stop();}catch{}player.node.disconnect();player=null;}
+  $("playSequence").textContent="▶ Play the whole piece";
+  $("sequenceLabel").textContent="Five movements · 50 seconds";
+  if(rows())showBits("a",slot);
   $("play").textContent="▶ Play";$("clock").textContent="0.00 s";$("progress").style.width="0%";$("lamp").className="lamp";mark(slot,picked);
 }
 function mark(j,show){
@@ -341,7 +375,7 @@ function mark(j,show){
 function updateTime(){
   if(!player)return;
   const t=Math.max(0,ctx.currentTime-player.start);
-  if(t>=10){stop();return;}
+  if(t>=10)return;
   const j=Math.min(79,Math.floor(t*8)),v=rows()[j],raw=player.mode.startsWith("raw");
   $("clock").textContent=t.toFixed(2)+" s";$("progress").style.width=(t*10)+"%";
   // The lamp follows the actual samples in the current frame, including the gap after a scored pulse.
@@ -350,20 +384,32 @@ function updateTime(){
     const i=Math.min(size-1,Math.floor(t*Hz));for(let m=i;m<Math.min(size,i+64);m++)if(Math.abs(player.samples[m])>.0001){active=true;break;}
   }else active=pulseFrequency(player.mode,v)>0 && (t-j/8)<.061;
   $("lamp").classList.toggle("on",active);
-  mark(j,true);frame=requestAnimationFrame(updateTime);
+  showBits(player.mode,j);mark(j,true);frame=requestAnimationFrame(updateTime);
 }
-async function play(){
+function playMovement(mode,index,ticket){
+  const pcm=pcmFor(mode,ring),buffer=ctx.createBuffer(1,pcm.data.length,pcm.rate);
+  buffer.getChannelData(0).set(pcm.data);
+  const node=ctx.createBufferSource();node.buffer=buffer;node.connect(ctx.destination);
+  const start=ctx.currentTime+.025;player={node,start,mode,samples:pcm.data};
+  if(index!==null)$("sequenceLabel").textContent=(index+1)+" / "+sequence.length+" · "+sequence[index][1];
+  node.onended=()=>{
+    if(ticket!==playId || player?.node!==node)return;
+    node.disconnect();player=null;cancelAnimationFrame(frame);
+    if(index!==null && index+1<sequence.length)playMovement(sequence[index+1][0],index+1,ticket);
+    else stop();
+  };
+  node.start(start);updateTime();
+}
+async function play(whole=false){
   if(player){stop();return;}stop();const ticket=playId;
+  $("audioStatus").textContent="";$("sequenceError").textContent="";
   try{
     const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error("No audio engine");
     if(!ctx)ctx=new C();
     await ctx.resume();if(ticket!==playId)return;
-    const mode=$("listenMode").value, pcm=pcmFor(mode,ring),buffer=ctx.createBuffer(1,pcm.data.length,pcm.rate);
-    buffer.getChannelData(0).set(pcm.data);const node=ctx.createBufferSource();node.buffer=buffer;node.connect(ctx.destination);
-    const start=ctx.currentTime+.025;player={node,start,mode,samples:pcm.data};
-    node.onended=()=>{if(player?.node===node)stop();};node.start(start);
-    $("play").textContent="■ Stop";$("audioStatus").textContent="";updateTime();
-  }catch{stop();$("audioStatus").textContent="Audio could not start. Open the test in a browser tab and tap Play again.";}
+    playMovement(whole?sequence[0][0]:$("listenMode").value,whole?0:null,ticket);
+    $(whole?"playSequence":"play").textContent="■ Stop";
+  }catch{stop();$(whole?"sequenceError":"audioStatus").textContent="Audio could not start. Tap Play again.";}
 }
 const trackHelp={coda:"550 Hz gate · 275 Hz forward witness · 1100 Hz reverse witness.",gate:"The memory gate plays at 550 Hz. A closed gate leaves its slot silent.",base:"An agreement sounds at 550 Hz, including when both bits are zero.",fw:"275 Hz marks a certificate on a silent gate in A/B order.",bw:"1100 Hz marks a certificate on a silent gate in B/A order.",a:"The four measured bits of A play in sequence at 550 Hz.",b:"The four measured bits of B play in sequence at 550 Hz.",rawA:"The ten-second source excerpt for A.",rawB:"The ten-second B excerpt at the selected circular offset."};
 function inspect(){
@@ -371,7 +417,7 @@ function inspect(){
   $("slotValue").textContent=(slot+1)+" / 80";$("slot").value=slot;
   const result=v.gate?"Gate open · 1609":v.fw?"Gate silent · forward witness":v.bw?"Gate silent · reverse witness":"Gate silent · disagreement";
   $("trace").innerHTML="<strong>"+names[v.f]+" · "+fmt(slot/8)+" s in the score.</strong> Previous "+p+", current "+q+". MAX7 selects <code>"+v.arm+"</code>. "+result+".";
-  if(!player)mark(slot,picked);
+  if(!player){showBits("a",slot);mark(slot,picked);}
 }
 function table(){
   const data=rows();let html='<thead><tr><th scope="col">Time</th>';
@@ -549,7 +595,8 @@ async function loadFile(index,file){
   finally{if(ticket===versions[index]){loading[index]=false;loadMessage();}}
 }
 function cancelLoads(){for(let i=0;i<2;i++){versions[i]++;loading[i]=false;errors[i]="";$("file"+i).value="";}loadMessage();}
-$("play").addEventListener("click",play);
+$("play").onclick=()=>play();
+$("playSequence").onclick=()=>play(true);
 $("listenMode").onchange=()=>{stop();$("listenHint").textContent=trackHelp[$("listenMode").value];};
 $("listenHint").textContent=trackHelp.coda;
 for(let i=0;i<2;i++)$("file"+i).onchange=e=>{const file=e.target.files[0];e.target.value="";loadFile(i,file);};
